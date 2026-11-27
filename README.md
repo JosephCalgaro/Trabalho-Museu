@@ -125,7 +125,9 @@ TrabalhoImprementacao/
 │   ├── module-info.java             # módulo Java (JPMS)
 │   └── me/implementacao/trabalhoimplementacao/
 │       ├── conexao/Conexao.java     # conexão JDBC (lê o .env)
-│       ├── dao/UsuarioDAO.java      # acesso a dados de usuário
+│       ├── dao/
+            ├──UsuarioDAO.java      # acesso a dados de usuário
+            └── CategoriaDAO.java   # acesso a dados de categoria
 │       ├── model/                   # classes de domínio
 │       │   ├── Categoria.java
 │       │   ├── Noticia.java
@@ -193,10 +195,9 @@ Já existe: esquema do banco, classes `Usuario`, `Categoria` e `Noticia`, `Conex
 
 - [ ] Hash de senha (cadastro/login) e criação do administrador inicial via código.
 - [ ] Login/logout e controle de acesso por perfil.
-- [ ] `CategoriaDAO` e `NoticiaDAO` (incluindo filtro por categoria, busca por palavra-chave, feed ordenado e destaques).
+- [ ] `NoticiaDAO` (incluindo filtro por categoria, busca por palavra-chave, feed ordenado e destaques).
 - [ ] Telas FXML e controllers: login, cadastro de usuário, gerenciamento de usuários/categorias, cadastro/edição de notícias, feed e visualização completa.
 - [ ] Script de **carga inicial** (usuários de teste, categorias e notícias de exemplo) – ainda não existe.
-- [ ] Aplicar POO onde fizer sentido (ex.: hierarquia de perfis, enums para `perfil` e `status`, interface genérica de DAO).
 - [ ] ERS, diagrama ER e modelo lógico (Fase 1) e relatório final.
 
 ## Cronograma

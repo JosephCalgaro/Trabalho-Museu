@@ -63,7 +63,7 @@ public class Usuario {
         this.ativo = ativo;
     }
 
-    public LocalDateTime getData_cadastro(LocalDateTime dataCadastro) {
+    public LocalDateTime getData_cadastro() {
         return data_cadastro;
     }
 

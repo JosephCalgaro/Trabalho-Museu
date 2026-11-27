@@ -40,8 +40,8 @@ public class UsuarioDAO {
 
             stmt.setString(1, usuario.getNome());
             stmt.setString(2, usuario.getEmail());
-            stmt.setString(4, usuario.getPerfil());
-            stmt.setInt(5, usuario.getId());
+            stmt.setString(3, usuario.getPerfil());
+            stmt.setInt(4, usuario.getId());
             return stmt.executeUpdate() == 1;
         } catch (SQLException e) {
             e.printStackTrace();

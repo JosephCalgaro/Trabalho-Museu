@@ -6,5 +6,8 @@ module me.implementacao.trabalhoimplementacao {
     requires java.sql;
 
     opens me.implementacao.trabalhoimplementacao to javafx.fxml;
+    opens me.implementacao.trabalhoimplementacao.controller to javafx.fxml;
+    opens me.implementacao.trabalhoimplementacao.model to javafx.fxml;
+
     exports me.implementacao.trabalhoimplementacao;
 }

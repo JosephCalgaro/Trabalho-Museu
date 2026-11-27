@@ -70,7 +70,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                me.implementacao.trabalhoimprementacao/me.implementacao.trabalhoimplementacao.HelloApplication
+                                me.implementacao.trabalhoimplementacao/me.implementacao.trabalhoimplementacao.HelloApplication
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>

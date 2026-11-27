@@ -40,3 +40,4 @@ build/
 
 ### variaveis ambiente ###
 .env
+.gitignore

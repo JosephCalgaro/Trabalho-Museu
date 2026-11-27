@@ -1,5 +1,6 @@
 package me.implementacao.trabalhoimplementacao.model;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 
 public class Usuario {
@@ -9,7 +10,7 @@ public class Usuario {
     private String senha_hash;
     private String perfil;
     private boolean ativo;
-    private Date data_cadastro;
+    private LocalDateTime data_cadastro;
 
     public Usuario() {
     }
@@ -62,11 +63,11 @@ public class Usuario {
         this.ativo = ativo;
     }
 
-    public Date getData_cadastro() {
+    public LocalDateTime getData_cadastro(LocalDateTime dataCadastro) {
         return data_cadastro;
     }
 
-    public void setData_cadastro(Date data_cadastro) {
+    public void setData_cadastro(LocalDateTime data_cadastro) {
         this.data_cadastro = data_cadastro;
     }
 }

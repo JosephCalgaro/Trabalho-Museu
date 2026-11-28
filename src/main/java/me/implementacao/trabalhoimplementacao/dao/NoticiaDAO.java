@@ -89,7 +89,11 @@ public class NoticiaDAO {
     }
 
     public Noticia buscaPorId(int id) {
-        String sql = "SELECT * FROM noticia WHERE id = ?";
+        String sql = "SELECT n.*, c.nome AS categoria_nome, u.nome AS autor_nome " +
+                "FROM noticia n " +
+                "INNER JOIN categoria c ON n.categoria_id = c.id " +
+                "INNER JOIN usuario u ON n.usuario_id = u.id " +
+                "WHERE n.id = ?";
 
         try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql); ResultSet rs = stmt.executeQuery()){
 
@@ -105,12 +109,17 @@ public class NoticiaDAO {
     }
 
     public List<Noticia> buscaPorTitulo(String titulo) {
-        String sql = "SELECT * FROM noticia WHERE titulo LIKE ?";
+        String sql = "SELECT n.*, c.nome AS categoria_nome, u.nome AS autor_nome " +
+                "FROM noticia n " +
+                "INNER JOIN categoria c ON n.categoria_id = c.id " +
+                "INNER JOIN usuario u ON n.usuario_id = u.id " +
+                "WHERE n.titulo LIKE ? " +
+                "ORDER BY n.criada_em DESC";
 
         List<Noticia> lista = new ArrayList<>();
 
         try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql); ResultSet rs = stmt.executeQuery()){
-            stmt.setString(1, titulo);
+            stmt.setString(1, "%" + titulo + "%");
             while(rs.next()){
                 lista.add(montar(rs));
             }
@@ -121,7 +130,11 @@ public class NoticiaDAO {
     }
 
     public List<Noticia> listar() {
-        String sql = "SELECT * FROM noticia";
+        String sql = "SELECT n.*, c.nome AS categoria_nome, u.nome AS autor_nome " +
+                "FROM noticia n " +
+                "INNER JOIN categoria c ON n.categoria_id = c.id " +
+                "INNER JOIN usuario u ON n.usuario_id = u.id " +
+                "ORDER BY n.criada_em DESC";
         List<Noticia> lista = new ArrayList<>();
         try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql); ResultSet rs = stmt.executeQuery()){
 
@@ -135,7 +148,54 @@ public class NoticiaDAO {
         return lista;
     }
 
-    //falta listar por publicadas e listar por categoria
+    public List<Noticia> buscarPorCategoria(int id) {
+
+        String sql = "SELECT n.*, c.nome AS categoria_nome, " +
+                "u.nome AS autor_nome " +
+                "FROM noticia n " +
+                "INNER JOIN categoria c ON n.categoria_id = c.id " +
+                "INNER JOIN usuario u ON n.usuario_id = u.id " +
+                "WHERE n.categoria_id = ? " +
+                "AND n.status = 'PUBLICADA' " +
+                "ORDER BY n.destaque DESC, n.publicada_em DESC";
+
+        List<Noticia> lista = new ArrayList<>();
+
+        try (PreparedStatement stmt = conn.getConexao().prepareCall(sql); ResultSet rs = stmt.executeQuery()) {
+            stmt.setInt(1, id);
+            while (rs.next()) {
+                lista.add(montar(rs));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return lista;
+    }
+
+    public List<Noticia> buscarPublicadas() {
+
+        String sql = "SELECT n.*, c.nome AS categoria_nome, " +
+                "u.nome AS autor_nome " +
+                "FROM noticia n " +
+                "INNER JOIN categoria c ON n.categoria_id = c.id " +
+                "INNER JOIN usuario u ON n.usuario_id = u.id " +
+                "WHERE n.status = 'PUBLICADA' "+
+                "ORDER BY n.destaque DESC, n.publicada_em DESC, n.id DESC";
+
+        List<Noticia> lista = new ArrayList<>();
+
+        try (PreparedStatement stmt = conn.getConexao().prepareStatement(sql); ResultSet rs = stmt.executeQuery()) {
+
+            while (rs.next()) {
+                lista.add(montar(rs));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return lista;
+    }
 
     private Noticia montar(ResultSet rs) throws SQLException {
         Noticia noticia = new Noticia();

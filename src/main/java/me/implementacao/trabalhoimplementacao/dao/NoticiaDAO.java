@@ -95,12 +95,14 @@ public class NoticiaDAO {
                 "INNER JOIN usuario u ON n.usuario_id = u.id " +
                 "WHERE n.id = ?";
 
-        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql); ResultSet rs = stmt.executeQuery()){
+        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
 
             stmt.setInt(1, id);
 
-            while(rs.next()){
-                return montar(rs);
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    return montar(rs);
+                }
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -118,10 +120,12 @@ public class NoticiaDAO {
 
         List<Noticia> lista = new ArrayList<>();
 
-        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql); ResultSet rs = stmt.executeQuery()){
+        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
             stmt.setString(1, "%" + titulo + "%");
-            while(rs.next()){
-                lista.add(montar(rs));
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(montar(rs));
+                }
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -161,10 +165,12 @@ public class NoticiaDAO {
 
         List<Noticia> lista = new ArrayList<>();
 
-        try (PreparedStatement stmt = conn.getConexao().prepareCall(sql); ResultSet rs = stmt.executeQuery()) {
+        try (PreparedStatement stmt = conn.getConexao().prepareStatement(sql)) {
             stmt.setInt(1, id);
-            while (rs.next()) {
-                lista.add(montar(rs));
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(montar(rs));
+                }
             }
         } catch (SQLException e) {
             e.printStackTrace();

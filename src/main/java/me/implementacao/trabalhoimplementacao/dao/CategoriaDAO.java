@@ -16,34 +16,40 @@ public class CategoriaDAO {
         this.conn = conexao;
     }
 
-    public void inserir(Categoria categoria){
+    public boolean inserir(Categoria categoria){
         String sql = "INSERT INTO categoria (nome) VALUES (?)";
 
         try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
             stmt.setString(1, categoria.getNome());
+            return stmt.executeUpdate() == 1;
         } catch (SQLException e) {
             e.printStackTrace();
+            return false;
         }
     }
 
-    public void excluir(int id){
+    public boolean excluir(int id){
         String sql = "DELETE FROM categoria WHERE id = ?";
 
         try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
             stmt.setInt(1, id);
+            return stmt.executeUpdate() == 1;
         } catch (SQLException e) {
             e.printStackTrace();
+            return false;
         }
     }
 
-    public void atualizar(Categoria categoria){
+    public boolean atualizar(Categoria categoria){
         String sql = "UPDATE categoria SET nome = ? WHERE id = ?";
 
         try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
             stmt.setString(1, categoria.getNome());
             stmt.setInt(2, categoria.getId());
+            return stmt.executeUpdate() == 1;
         } catch (SQLException e) {
             e.printStackTrace();
+            return false;
         }
     }
 
@@ -64,9 +70,12 @@ public class CategoriaDAO {
     public Categoria buscarPorId(int id){
         String sql = "SELECT * FROM categoria WHERE id = ?";
 
-        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql); ResultSet rs = stmt.executeQuery()){
-            while(rs.next()){
-                return montar(rs);
+        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
+            stmt.setInt(1, id);
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    return montar(rs);
+                }
             }
         } catch(SQLException e){
             e.printStackTrace();
@@ -77,9 +86,12 @@ public class CategoriaDAO {
     public List<Categoria> buscarPorNome(String nome){
         String sql = "SELECT * FROM categoria WHERE nome = ?";
         List<Categoria> lista = new ArrayList<>();
-        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql); ResultSet rs = stmt.executeQuery()){
-            while(rs.next()){
-                lista.add(montar(rs));
+        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
+            stmt.setString(1, nome);
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(montar(rs));
+                }
             }
         } catch (SQLException e) {
             e.printStackTrace();

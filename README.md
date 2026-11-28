@@ -42,7 +42,6 @@ Funcionalidades extras (comentários, curtidas, agenda etc.) são opcionais e n�
 | Build | Maven (wrapper incluso: `mvnw` / `mvnw.cmd`) |
 | Banco | MySQL, acesso via JDBC (`mysql-connector-j` 9.3.0) com `PreparedStatement` |
 | Estilo | BootstrapFX 0.4.0 |
-| Testes | JUnit 5.12.1 |
 
 ## Pré-requisitos
 

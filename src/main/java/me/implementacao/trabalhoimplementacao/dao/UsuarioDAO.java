@@ -122,6 +122,22 @@ public class UsuarioDAO {
         }
     }
 
+    public List<Usuario> buscarPorEmail(String email){
+        String sql = "SELECT * FROM usuario WHERE email = ?";
+        List<Usuario> lista = new ArrayList<>();
+        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
+            stmt.setString(1, email);
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(montar(rs));
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return lista;
+    }
+
     //monta o usuario
     private Usuario montar(ResultSet rs) throws SQLException{
         Usuario usuario = new Usuario();
@@ -131,7 +147,7 @@ public class UsuarioDAO {
         usuario.setSenha_hash(rs.getString("senha_hash"));
         usuario.setPerfil(rs.getString("perfil"));
         usuario.setAtivo(rs.getBoolean("ativo"));
-        usuario.setData_cadastro(rs.getTimestamp("data_cadastro").toLocalDateTime());
+        usuario.setData_cadastro(rs.getTimestamp("criado_em").toLocalDateTime());
         return usuario;
     }
 

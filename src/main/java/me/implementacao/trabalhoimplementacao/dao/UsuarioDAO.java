@@ -17,7 +17,7 @@ public class UsuarioDAO {
     public boolean inserir(Usuario usuario){
 
         String sql = "INSERT INTO usuario (nome, email, senha_hash, perfil, ativo) VALUES (?, ?, ?, ?, ?)";
-        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
+        try(Connection con = conn.getConexao(); PreparedStatement stmt = con.prepareStatement(sql)){
 
             stmt.setString(1, usuario.getNome());
             stmt.setString(2, usuario.getEmail());
@@ -36,7 +36,7 @@ public class UsuarioDAO {
     public boolean atualizar(Usuario usuario){
 
         String sql = "UPDATE usuario SET nome = ?, email = ?, perfil = ? WHERE id = ?";
-        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
+        try(Connection con = conn.getConexao(); PreparedStatement stmt = con.prepareStatement(sql)){
 
             stmt.setString(1, usuario.getNome());
             stmt.setString(2, usuario.getEmail());
@@ -49,9 +49,21 @@ public class UsuarioDAO {
         }
     }
 
+    public boolean atualizarSenha(int id, String senhaHash){
+        String sql = "UPDATE usuario SET senha_hash = ? WHERE id = ?";
+        try(Connection con = conn.getConexao(); PreparedStatement stmt = con.prepareStatement(sql)){
+            stmt.setString(1, senhaHash);
+            stmt.setInt(2, id);
+            return stmt.executeUpdate() == 1;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
     public boolean excluir(int id){
         String sql = "UPDATE usuario SET ativo = ? WHERE id = ?";
-        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
+        try(Connection con = conn.getConexao(); PreparedStatement stmt = con.prepareStatement(sql)){
             stmt.setBoolean(1, false);
             stmt.setInt(2, id);
             return stmt.executeUpdate() > 0;
@@ -66,7 +78,7 @@ public class UsuarioDAO {
 
         List<Usuario> lista = new ArrayList<>();
 
-        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
+        try(Connection con = conn.getConexao(); PreparedStatement stmt = con.prepareStatement(sql)){
             stmt.setString(1, "%"+nome+"%");
 
             try (ResultSet rs = stmt.executeQuery()){
@@ -82,7 +94,7 @@ public class UsuarioDAO {
 
     public Usuario buscarPorId(int id){
         String sql = "SELECT * FROM usuario WHERE id = ?";
-        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
+        try(Connection con = conn.getConexao(); PreparedStatement stmt = con.prepareStatement(sql)){
             stmt.setInt(1, id);
 
             try(ResultSet rs = stmt.executeQuery()){
@@ -99,7 +111,7 @@ public class UsuarioDAO {
     public List<Usuario> listar(){
         String sql = "SELECT * FROM usuario";
         List<Usuario> lista = new ArrayList<>();
-        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql); ResultSet rs = stmt.executeQuery()){
+        try(Connection con = conn.getConexao(); PreparedStatement stmt = con.prepareStatement(sql); ResultSet rs = stmt.executeQuery()){
 
             while (rs.next()){
                 lista.add(montar(rs));
@@ -112,7 +124,7 @@ public class UsuarioDAO {
 
     public boolean ativar(int id){
         String sql = "UPDATE usuario SET ativo = ? WHERE id = ?";
-        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
+        try(Connection con = conn.getConexao(); PreparedStatement stmt = con.prepareStatement(sql)){
             stmt.setBoolean(1, true);
             stmt.setInt(2, id);
             return stmt.executeUpdate() == 1;
@@ -120,6 +132,22 @@ public class UsuarioDAO {
             e.printStackTrace();
             return false;
         }
+    }
+
+    public Usuario buscarPorEmail(String email){
+        String sql = "SELECT * FROM usuario WHERE email = ?";
+        List<Usuario> lista = new ArrayList<>();
+        try(Connection con = conn.getConexao(); PreparedStatement stmt = con.prepareStatement(sql)){
+            stmt.setString(1, email);
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    return montar(rs);
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 
     //monta o usuario
@@ -131,7 +159,7 @@ public class UsuarioDAO {
         usuario.setSenha_hash(rs.getString("senha_hash"));
         usuario.setPerfil(rs.getString("perfil"));
         usuario.setAtivo(rs.getBoolean("ativo"));
-        usuario.setData_cadastro(rs.getTimestamp("data_cadastro").toLocalDateTime());
+        usuario.setData_cadastro(rs.getTimestamp("criado_em").toLocalDateTime());
         return usuario;
     }
 

@@ -3,6 +3,7 @@ package me.implementacao.trabalhoimplementacao.dao;
 import me.implementacao.trabalhoimplementacao.conexao.Conexao;
 import me.implementacao.trabalhoimplementacao.model.Categoria;
 
+import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -19,7 +20,7 @@ public class CategoriaDAO {
     public boolean inserir(Categoria categoria){
         String sql = "INSERT INTO categoria (nome) VALUES (?)";
 
-        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
+        try(Connection con = conn.getConexao(); PreparedStatement stmt = con.prepareStatement(sql)){
             stmt.setString(1, categoria.getNome());
             return stmt.executeUpdate() == 1;
         } catch (SQLException e) {
@@ -31,7 +32,7 @@ public class CategoriaDAO {
     public boolean excluir(int id){
         String sql = "DELETE FROM categoria WHERE id = ?";
 
-        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
+        try(Connection con = conn.getConexao(); PreparedStatement stmt = con.prepareStatement(sql)){
             stmt.setInt(1, id);
             return stmt.executeUpdate() == 1;
         } catch (SQLException e) {
@@ -43,7 +44,7 @@ public class CategoriaDAO {
     public boolean atualizar(Categoria categoria){
         String sql = "UPDATE categoria SET nome = ? WHERE id = ?";
 
-        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
+        try(Connection con = conn.getConexao(); PreparedStatement stmt = con.prepareStatement(sql)){
             stmt.setString(1, categoria.getNome());
             stmt.setInt(2, categoria.getId());
             return stmt.executeUpdate() == 1;
@@ -57,7 +58,7 @@ public class CategoriaDAO {
         String sql = "SELECT * FROM categoria";
         List<Categoria> lista = new ArrayList<>();
 
-        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql); ResultSet rs = stmt.executeQuery()){
+        try(Connection con = conn.getConexao(); PreparedStatement stmt = con.prepareStatement(sql); ResultSet rs = stmt.executeQuery()){
             while(rs.next()){
                 lista.add(montar(rs));
             }
@@ -70,7 +71,7 @@ public class CategoriaDAO {
     public Categoria buscarPorId(int id){
         String sql = "SELECT * FROM categoria WHERE id = ?";
 
-        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
+        try(Connection con = conn.getConexao(); PreparedStatement stmt = con.prepareStatement(sql)){
             stmt.setInt(1, id);
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
@@ -86,7 +87,7 @@ public class CategoriaDAO {
     public List<Categoria> buscarPorNome(String nome){
         String sql = "SELECT * FROM categoria WHERE nome = ?";
         List<Categoria> lista = new ArrayList<>();
-        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
+        try(Connection con = conn.getConexao(); PreparedStatement stmt = con.prepareStatement(sql)){
             stmt.setString(1, nome);
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {

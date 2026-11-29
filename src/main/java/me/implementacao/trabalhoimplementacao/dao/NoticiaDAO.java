@@ -5,6 +5,7 @@ import me.implementacao.trabalhoimplementacao.model.Categoria;
 import me.implementacao.trabalhoimplementacao.model.Noticia;
 import me.implementacao.trabalhoimplementacao.model.Usuario;
 
+import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -22,7 +23,7 @@ public class NoticiaDAO {
     public boolean inserir(Noticia noticia) {
         String sql = "INSERT INTO noticia (titulo, resumo, texto, imagem_capa, categoria_id, usuario_id) VALUES (?, ?, ?, ?, ?, ?)";
 
-        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
+        try(Connection con = conn.getConexao(); PreparedStatement stmt = con.prepareStatement(sql)){
             stmt.setString(1, noticia.getTitulo());
             stmt.setString(2, noticia.getResumo());
             stmt.setString(3, noticia.getTexto());
@@ -41,7 +42,7 @@ public class NoticiaDAO {
     public boolean atualizar(Noticia noticia) {
         String sql = "UPDATE noticia SET titulo = ?, resumo = ?, texto = ?, imagem_capa = ?, categoria_id = ? WHERE id = ?";
 
-        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
+        try(Connection con = conn.getConexao(); PreparedStatement stmt = con.prepareStatement(sql)){
             stmt.setString(1, noticia.getTitulo());
             stmt.setString(2, noticia.getResumo());
             stmt.setString(3, noticia.getTexto());
@@ -63,7 +64,7 @@ public class NoticiaDAO {
                 "WHEN ? = 'RASCUNHO' THEN NULL " +
                 "ELSE publicada_em END WHERE id = ?";
 
-        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
+        try(Connection con = conn.getConexao(); PreparedStatement stmt = con.prepareStatement(sql)){
             stmt.setString(1, noticia.getStatus());
             stmt.setString(2, noticia.getStatus());
             stmt.setString(3, noticia.getStatus());
@@ -78,7 +79,7 @@ public class NoticiaDAO {
     public boolean alterarDestaque(Noticia noticia) {
         String sql = "UPDATE noticia SET destaque = ? WHERE id = ?";
 
-        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
+        try(Connection con = conn.getConexao(); PreparedStatement stmt = con.prepareStatement(sql)){
             stmt.setBoolean(1, noticia.isDestaque());
             stmt.setInt(2, noticia.getId());;
             return stmt.executeUpdate() == 1;
@@ -95,7 +96,7 @@ public class NoticiaDAO {
                 "INNER JOIN usuario u ON n.usuario_id = u.id " +
                 "WHERE n.id = ?";
 
-        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
+        try(Connection con = conn.getConexao(); PreparedStatement stmt = con.prepareStatement(sql)){
 
             stmt.setInt(1, id);
 
@@ -110,18 +111,20 @@ public class NoticiaDAO {
         return null;
     }
 
-    public List<Noticia> buscaPorTitulo(String titulo) {
+    public List<Noticia> buscaPorPalavraChave(String palavraChave) {
         String sql = "SELECT n.*, c.nome AS categoria_nome, u.nome AS autor_nome " +
                 "FROM noticia n " +
                 "INNER JOIN categoria c ON n.categoria_id = c.id " +
                 "INNER JOIN usuario u ON n.usuario_id = u.id " +
-                "WHERE n.titulo LIKE ? " +
-                "ORDER BY n.criada_em DESC";
+                "WHERE n.status = 'PUBLICADA' AND (n.titulo LIKE ? OR n.resumo LIKE ? OR n.texto LIKE ?)" +
+                "ORDER BY n.publicada_em DESC";
 
         List<Noticia> lista = new ArrayList<>();
 
-        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql)){
-            stmt.setString(1, "%" + titulo + "%");
+        try(Connection con = conn.getConexao(); PreparedStatement stmt = con.prepareStatement(sql)){
+            stmt.setString(1, "%" + palavraChave + "%");
+            stmt.setString(2, "%" + palavraChave + "%");
+            stmt.setString(3, "%" + palavraChave + "%");
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
                     lista.add(montar(rs));
@@ -140,7 +143,7 @@ public class NoticiaDAO {
                 "INNER JOIN usuario u ON n.usuario_id = u.id " +
                 "ORDER BY n.criada_em DESC";
         List<Noticia> lista = new ArrayList<>();
-        try(PreparedStatement stmt = conn.getConexao().prepareStatement(sql); ResultSet rs = stmt.executeQuery()){
+        try(Connection con = conn.getConexao(); PreparedStatement stmt = con.prepareStatement(sql); ResultSet rs = stmt.executeQuery()){
 
             while (rs.next()){
                 lista.add(montar(rs));
@@ -165,7 +168,7 @@ public class NoticiaDAO {
 
         List<Noticia> lista = new ArrayList<>();
 
-        try (PreparedStatement stmt = conn.getConexao().prepareStatement(sql)) {
+        try (Connection con = conn.getConexao(); PreparedStatement stmt = con.prepareStatement(sql)) {
             stmt.setInt(1, id);
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
@@ -191,7 +194,7 @@ public class NoticiaDAO {
 
         List<Noticia> lista = new ArrayList<>();
 
-        try (PreparedStatement stmt = conn.getConexao().prepareStatement(sql); ResultSet rs = stmt.executeQuery()) {
+        try (Connection con = conn.getConexao(); PreparedStatement stmt = con.prepareStatement(sql); ResultSet rs = stmt.executeQuery()) {
 
             while (rs.next()) {
                 lista.add(montar(rs));

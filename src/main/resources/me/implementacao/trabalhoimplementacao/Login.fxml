@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="me.implementacao.trabalhoimplementacao.controller.LoginController"
+      stylesheets="@estilos.css" styleClass="fundo-app" prefHeight="560.0" prefWidth="900.0">
+
+    <!-- Painel da marca -->
+    <VBox styleClass="painel-marca" alignment="BOTTOM_LEFT" minWidth="380.0" prefWidth="380.0" spacing="14.0">
+        <padding>
+            <Insets bottom="48.0" left="40.0" right="40.0" top="40.0"/>
+        </padding>
+        <Region styleClass="filete" maxWidth="56.0" minHeight="5.0" prefHeight="5.0" prefWidth="56.0"/>
+        <Label styleClass="marca-nome-grande" text="Museu Treze de Maio" wrapText="true"/>
+        <Label styleClass="marca-sub" text="Exposições, oficinas, eventos e novidades do acervo, em um só lugar." wrapText="true"/>
+    </VBox>
+
+    <!-- Formulario -->
+    <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
+        <VBox maxWidth="340.0" spacing="14.0">
+            <Label styleClass="titulo-pagina" text="Entrar"/>
+            <Label styleClass="subtitulo" text="Use o e-mail e a senha da sua conta." wrapText="true"/>
+
+            <VBox spacing="4.0">
+                <Label styleClass="rotulo-campo" text="E-mail"/>
+                <TextField fx:id="txtEmail" promptText="nome@exemplo.com"/>
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="rotulo-campo" text="Senha"/>
+                <PasswordField fx:id="pfSenha" onAction="#aoClicarEntrar"/>
+            </VBox>
+
+            <Label fx:id="lblErro" styleClass="mensagem-erro" managed="false" visible="false" wrapText="true"/>
+
+            <Button fx:id="btnEntrar" defaultButton="true" maxWidth="Infinity" onAction="#aoClicarEntrar"
+                    styleClass="botao-primario" text="Entrar"/>
+
+            <Separator/>
+
+            <Label styleClass="subtitulo" text="Ainda não tem conta?"/>
+            <Button fx:id="btnCriarConta" maxWidth="Infinity" onAction="#aoClicarCriarConta"
+                    styleClass="botao-secundario" text="Criar conta de leitor"/>
+        </VBox>
+    </VBox>
+</HBox>

@@ -24,36 +24,17 @@ public class Sessao {
         return  usuarioLogado != null;
     }
 
-    public static boolean isAdmin(){
-        if(!estaLogado()){
-            return false;
-        }
-        if(usuarioLogado.getPerfil().equals("ADMINISTRADOR")){
-            return true;
-        }
-        return false;
 
+    // esta validação da seguinte forma evita erro NullPointerException
+    public static boolean isAdmin(){
+        return estaLogado() && "ADMINISTRADOR".equals(usuarioLogado.getPerfil());
     }
 
     public static boolean isEditor(){
-        if(!estaLogado()){
-            return false;
-        }
-
-        if(usuarioLogado.getPerfil().equals("EDITOR")){
-            return true;
-        }
-        return false;
+        return estaLogado() && "EDITOR".equals(usuarioLogado.getPerfil());
     }
 
     public static boolean isLeitor(){
-        if(!estaLogado()){
-            return false;
-        }
-
-        if(usuarioLogado.getPerfil().equals("LEITOR")){
-            return true;
-        }
-        return false;
+        return estaLogado() && "LEITOR".equals(usuarioLogado.getPerfil());
     }
 }

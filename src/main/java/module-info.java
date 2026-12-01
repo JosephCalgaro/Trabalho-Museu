@@ -4,6 +4,7 @@ module me.implementacao.trabalhoimplementacao {
     requires org.kordamp.bootstrapfx.core;
     requires java.sql;
     requires bcrypt;
+    requires java.desktop;
 
     opens me.implementacao.trabalhoimplementacao to javafx.fxml;
     opens me.implementacao.trabalhoimplementacao.controller to javafx.fxml;

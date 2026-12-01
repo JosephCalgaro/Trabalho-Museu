@@ -1,0 +1,210 @@
+/* Museu Treze de Maio - estilos compartilhados das telas JavaFX */
+
+.root {
+    -cor-tinta: #1E2A4A;
+    -cor-tinta-escura: #141C33;
+    -cor-dende: #D9822B;
+    -cor-fundo: #EEF0F5;
+    -cor-borda: #D3D8E4;
+    -cor-texto: #1B2233;
+    -cor-suave: #5E677D;
+    -cor-perigo: #A82E2E;
+    -cor-sucesso: #2E7D5B;
+
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 14px;
+}
+
+.label { -fx-text-fill: -cor-texto; }
+.fundo-app { -fx-background-color: -cor-fundo; }
+
+/* Tipografia */
+.titulo-pagina {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -cor-tinta;
+}
+.secao-titulo {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -cor-tinta;
+}
+.subtitulo { -fx-text-fill: -cor-suave; }
+.ajuda { -fx-text-fill: -cor-suave; -fx-font-size: 12px; }
+.rotulo-campo { -fx-font-size: 13px; -fx-font-weight: bold; }
+.mensagem-erro { -fx-text-fill: -cor-perigo; -fx-font-size: 13px; }
+.mensagem-ok { -fx-text-fill: -cor-sucesso; -fx-font-size: 13px; }
+
+/* Painel de formulario */
+.painel {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: -cor-borda;
+    -fx-border-radius: 8;
+}
+
+/* Campos */
+.text-field, .password-field {
+    -fx-background-color: -cor-borda, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 6, 5;
+    -fx-padding: 8 10;
+}
+.text-field:focused, .password-field:focused {
+    -fx-background-color: -cor-tinta, white;
+}
+.text-area {
+    -fx-background-color: -cor-borda, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 6, 5;
+}
+.text-area .content { -fx-background-color: white; -fx-background-radius: 5; }
+.text-area:focused { -fx-background-color: -cor-tinta, white; }
+.combo-box-base {
+    -fx-background-color: -cor-borda, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 6, 5;
+}
+.combo-box-base:focused { -fx-background-color: -cor-tinta, white; }
+
+/* Botoes */
+.botao-primario, .botao-secundario, .botao-perigo {
+    -fx-font-weight: bold;
+    -fx-padding: 9 18;
+    -fx-cursor: hand;
+}
+.botao-primario {
+    -fx-background-color: -cor-tinta;
+    -fx-background-radius: 6;
+    -fx-text-fill: white;
+}
+.botao-primario:hover { -fx-background-color: -cor-tinta-escura; }
+.botao-secundario {
+    -fx-background-color: -cor-tinta, white;
+    -fx-background-insets: 0, 1.5;
+    -fx-background-radius: 6, 5;
+    -fx-text-fill: -cor-tinta;
+}
+.botao-secundario:hover { -fx-background-color: -cor-tinta, #E7EAF3; }
+.botao-perigo {
+    -fx-background-color: -cor-perigo, white;
+    -fx-background-insets: 0, 1.5;
+    -fx-background-radius: 6, 5;
+    -fx-text-fill: -cor-perigo;
+}
+.botao-perigo:hover {
+    -fx-background-color: -cor-perigo, -cor-perigo;
+    -fx-text-fill: white;
+}
+
+/* Barra lateral e marca */
+.barra-lateral, .painel-marca { -fx-background-color: -cor-tinta; }
+.marca-nome {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+.marca-nome-grande {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+.marca-sub { -fx-text-fill: #B9C1DA; -fx-font-size: 13px; }
+.filete { -fx-background-color: -cor-dende; }
+.usuario-nome { -fx-text-fill: white; -fx-font-weight: bold; }
+.usuario-perfil { -fx-text-fill: #B9C1DA; -fx-font-size: 12px; }
+.barra-lateral .separator .line { -fx-border-color: rgba(255, 255, 255, 0.15); }
+
+.botao-menu {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-text-fill: #D5DBEE;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 14;
+    -fx-cursor: hand;
+}
+.botao-menu:hover { -fx-background-color: rgba(255, 255, 255, 0.08); }
+.botao-menu-ativo {
+    -fx-background-color: rgba(217, 130, 43, 0.20);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent transparent transparent -cor-dende;
+    -fx-border-width: 0 0 0 3;
+}
+
+/* Feed */
+.cartao-noticia {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: -cor-borda;
+    -fx-border-radius: 8;
+}
+.cartao-destaque {
+    -fx-border-color: -cor-borda -cor-borda -cor-borda -cor-dende;
+    -fx-border-width: 1 1 1 5;
+}
+.selo-destaque {
+    -fx-background-color: -cor-dende;
+    -fx-background-radius: 10;
+    -fx-text-fill: -cor-tinta-escura;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-padding: 2 9;
+}
+.selo-categoria {
+    -fx-background-color: #E3E7F2;
+    -fx-background-radius: 10;
+    -fx-text-fill: -cor-tinta;
+    -fx-font-size: 12px;
+    -fx-padding: 2 9;
+}
+.noticia-titulo {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -cor-tinta;
+}
+.noticia-titulo-grande {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -cor-tinta;
+}
+.noticia-meta { -fx-text-fill: -cor-suave; -fx-font-size: 12px; }
+.noticia-resumo { -fx-text-fill: -cor-texto; }
+.leitura-resumo {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-size: 17px;
+    -fx-text-fill: -cor-suave;
+}
+.leitura-texto { -fx-font-size: 15px; -fx-line-spacing: 5; }
+.sem-capa {
+    -fx-background-color: #E3E7F2;
+    -fx-background-radius: 6;
+    -fx-text-fill: -cor-suave;
+}
+
+/* Tabelas */
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: -cor-borda;
+    -fx-border-radius: 8;
+}
+.table-view .column-header-background { -fx-background-color: #F3F5F9; -fx-background-radius: 8 8 0 0; }
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -cor-borda transparent;
+}
+.table-view .column-header .label { -fx-font-weight: bold; -fx-text-fill: -cor-tinta; }
+.table-row-cell:filled:selected { -fx-background-color: rgba(30, 42, 74, 0.12); }
+.table-row-cell:filled:selected .table-cell { -fx-text-fill: -cor-texto; }
+.table-view .placeholder .label { -fx-text-fill: -cor-suave; }
+
+/* Rolagem */
+.scroll-pane { -fx-background-color: transparent; }
+.scroll-pane > .viewport { -fx-background-color: transparent; }

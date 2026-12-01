@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="me.implementacao.trabalhoimplementacao.controller.MinhaContaController"
+      stylesheets="@estilos.css" styleClass="fundo-app" prefHeight="640.0" prefWidth="900.0" spacing="18.0">
+    <padding>
+        <Insets bottom="24.0" left="28.0" right="28.0" top="24.0"/>
+    </padding>
+
+    <VBox spacing="2.0">
+        <Label styleClass="titulo-pagina" text="Minha conta"/>
+        <Label styleClass="subtitulo" text="Atualize seus dados e altere sua senha."/>
+    </VBox>
+
+    <HBox spacing="20.0">
+
+        <!-- Dados pessoais -->
+        <VBox styleClass="painel" minWidth="360.0" prefWidth="360.0" spacing="12.0">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+            </padding>
+            <Label styleClass="secao-titulo" text="Meus dados"/>
+
+            <VBox spacing="4.0">
+                <Label styleClass="rotulo-campo" text="Nome"/>
+                <TextField fx:id="txtNome"/>
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="rotulo-campo" text="E-mail"/>
+                <TextField fx:id="txtEmail"/>
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="rotulo-campo" text="Perfil de acesso"/>
+                <Label fx:id="lblPerfilConta" text="Perfil"/>
+                <Label styleClass="ajuda" text="O perfil só pode ser alterado por um administrador."/>
+            </VBox>
+
+            <Label fx:id="lblMensagemDados" styleClass="mensagem-erro" managed="false" visible="false"
+                   wrapText="true"/>
+
+            <Button fx:id="btnSalvarDados" onAction="#aoClicarSalvarDados" styleClass="botao-primario"
+                    text="Salvar dados"/>
+        </VBox>
+
+        <!-- Troca de senha -->
+        <VBox styleClass="painel" minWidth="360.0" prefWidth="360.0" spacing="12.0">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+            </padding>
+            <Label styleClass="secao-titulo" text="Alterar senha"/>
+
+            <VBox spacing="4.0">
+                <Label styleClass="rotulo-campo" text="Senha atual"/>
+                <PasswordField fx:id="pfSenhaAtual"/>
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="rotulo-campo" text="Nova senha"/>
+                <PasswordField fx:id="pfNovaSenha"/>
+                <Label styleClass="ajuda" wrapText="true"
+                       text="Mínimo de 8 caracteres, com ao menos um caractere especial (@ # $ % - _) e sem espaços."/>
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="rotulo-campo" text="Confirmar nova senha"/>
+                <PasswordField fx:id="pfConfirmarNovaSenha"/>
+            </VBox>
+
+            <Label fx:id="lblMensagemSenha" styleClass="mensagem-erro" managed="false" visible="false"
+                   wrapText="true"/>
+
+            <Button fx:id="btnAlterarSenha" onAction="#aoClicarAlterarSenha" styleClass="botao-primario"
+                    text="Alterar senha"/>
+        </VBox>
+    </HBox>
+</VBox>

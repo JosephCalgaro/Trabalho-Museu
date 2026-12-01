@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="me.implementacao.trabalhoimplementacao.controller.CadastroCategoriaController"
+      stylesheets="@estilos.css" styleClass="fundo-app" prefHeight="600.0" prefWidth="900.0" spacing="18.0">
+    <padding>
+        <Insets bottom="24.0" left="28.0" right="28.0" top="24.0"/>
+    </padding>
+
+    <VBox spacing="2.0">
+        <Label styleClass="titulo-pagina" text="Categorias"/>
+        <Label styleClass="subtitulo" text="As categorias organizam o feed e permitem filtrar as notícias."/>
+    </VBox>
+
+    <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+
+        <!-- Formulario -->
+        <VBox styleClass="painel" minWidth="340.0" prefWidth="340.0" spacing="12.0">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+            </padding>
+            <Label fx:id="lblTituloForm" styleClass="secao-titulo" text="Nova categoria"/>
+
+            <VBox spacing="4.0">
+                <Label styleClass="rotulo-campo" text="Nome"/>
+                <TextField fx:id="txtNome" onAction="#aoClicarSalvar" promptText="Ex.: Exposições"/>
+            </VBox>
+
+            <Label fx:id="lblMensagem" styleClass="mensagem-erro" managed="false" visible="false" wrapText="true"/>
+
+            <HBox spacing="10.0">
+                <Button fx:id="btnSalvar" onAction="#aoClicarSalvar" styleClass="botao-primario" text="Salvar categoria"/>
+                <Button fx:id="btnNova" onAction="#aoClicarNova" styleClass="botao-secundario" text="Nova"/>
+            </HBox>
+
+            <Separator/>
+
+            <Button fx:id="btnExcluir" maxWidth="Infinity" onAction="#aoClicarExcluir" styleClass="botao-perigo"
+                    text="Excluir categoria selecionada"/>
+            <Label styleClass="ajuda" wrapText="true"
+                   text="Uma categoria só pode ser excluída enquanto não houver notícias associadas a ela."/>
+        </VBox>
+
+        <!-- Lista -->
+        <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+            <TableView fx:id="tabelaCategorias" VBox.vgrow="ALWAYS">
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+                <columns>
+                    <TableColumn fx:id="colId" maxWidth="90.0" minWidth="60.0" text="Código"/>
+                    <TableColumn fx:id="colNome" text="Nome"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </HBox>
+</VBox>

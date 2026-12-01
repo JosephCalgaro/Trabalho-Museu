@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="me.implementacao.trabalhoimplementacao.controller.PrincipalController"
+            stylesheets="@estilos.css" styleClass="fundo-app" prefHeight="720.0" prefWidth="1120.0">
+
+    <!-- Menu lateral -->
+    <left>
+        <VBox styleClass="barra-lateral" minWidth="240.0" prefWidth="240.0" spacing="6.0">
+            <padding>
+                <Insets bottom="20.0" left="16.0" right="16.0" top="24.0"/>
+            </padding>
+            <Label styleClass="marca-nome" text="Museu Treze de Maio" wrapText="true"/>
+            <Label styleClass="marca-sub" text="Módulo de notícias"/>
+            <Region minHeight="14.0" prefHeight="14.0"/>
+            <Separator/>
+            <VBox spacing="2.0">
+                <padding>
+                    <Insets bottom="8.0" top="8.0"/>
+                </padding>
+                <Label fx:id="lblUsuario" styleClass="usuario-nome" text="Nome do usuário"/>
+                <Label fx:id="lblPerfil" styleClass="usuario-perfil" text="Perfil"/>
+            </VBox>
+            <Separator/>
+            <Region minHeight="8.0" prefHeight="8.0"/>
+
+            <Button fx:id="btnMenuFeed" maxWidth="Infinity" onAction="#aoClicarMenuFeed"
+                    styleClass="botao-menu" text="Feed de notícias"/>
+            <Button fx:id="btnMenuNoticias" maxWidth="Infinity" onAction="#aoClicarMenuNoticias"
+                    styleClass="botao-menu" text="Gerenciar notícias"/>
+            <Button fx:id="btnMenuCategorias" maxWidth="Infinity" onAction="#aoClicarMenuCategorias"
+                    styleClass="botao-menu" text="Categorias"/>
+            <Button fx:id="btnMenuUsuarios" maxWidth="Infinity" onAction="#aoClicarMenuUsuarios"
+                    styleClass="botao-menu" text="Usuários"/>
+            <Button fx:id="btnMenuMinhaConta" maxWidth="Infinity" onAction="#aoClicarMinhaConta"
+                    styleClass="botao-menu" text="Minha conta"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button fx:id="btnSair" maxWidth="Infinity" onAction="#aoClicarSair"
+                    styleClass="botao-menu" text="Sair"/>
+        </VBox>
+    </left>
+
+    <!-- Area de conteudo: o controller troca os filhos desta StackPane pelas outras telas -->
+    <center>
+        <StackPane fx:id="areaConteudo">
+            <padding>
+                <Insets bottom="24.0" left="28.0" right="28.0" top="24.0"/>
+            </padding>
+
+            <!-- Feed -->
+            <VBox fx:id="painelFeed" spacing="16.0">
+                <VBox spacing="2.0">
+                    <Label styleClass="titulo-pagina" text="Feed de notícias"/>
+                    <Label styleClass="subtitulo" text="Acompanhe as publicações do museu."/>
+                </VBox>
+
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <TextField fx:id="txtBusca" onAction="#aoClicarBuscar" promptText="Buscar por palavra-chave"
+                               HBox.hgrow="ALWAYS"/>
+                    <ComboBox fx:id="cbCategoria" prefWidth="220.0" promptText="Todas as categorias"/>
+                    <Button fx:id="btnBuscar" onAction="#aoClicarBuscar" styleClass="botao-primario" text="Buscar"/>
+                    <Button fx:id="btnLimparFiltros" onAction="#aoClicarLimparFiltros" styleClass="botao-secundario"
+                            text="Limpar filtros"/>
+                </HBox>
+
+                <Label fx:id="lblVazio" styleClass="subtitulo" managed="false" visible="false"
+                       text="Nenhuma notícia encontrada. Tente outra palavra-chave ou categoria."/>
+
+                <ScrollPane fx:id="spFeed" fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+                    <VBox fx:id="vboxFeed" spacing="14.0"/>
+                </ScrollPane>
+            </VBox>
+
+            <!-- Leitura completa da noticia -->
+            <VBox fx:id="painelLeitura" managed="false" spacing="12.0" visible="false">
+                <Button fx:id="btnVoltarFeed" onAction="#aoClicarVoltarFeed" styleClass="botao-secundario"
+                        text="Voltar ao feed"/>
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+                    <VBox styleClass="painel" spacing="12.0">
+                        <padding>
+                            <Insets bottom="28.0" left="28.0" right="28.0" top="28.0"/>
+                        </padding>
+                        <Label fx:id="lblCategoriaLeitura" styleClass="selo-categoria" text="Categoria"/>
+                        <Label fx:id="lblTituloLeitura" styleClass="noticia-titulo-grande" text="Título da notícia"
+                               wrapText="true"/>
+                        <Label fx:id="lblMetaLeitura" styleClass="noticia-meta" text="Autor, data de publicação"/>
+                        <ImageView fx:id="imgCapaLeitura" fitWidth="640.0" pickOnBounds="true" preserveRatio="true"/>
+                        <Label fx:id="lblResumoLeitura" styleClass="leitura-resumo" text="Resumo" wrapText="true"/>
+                        <Separator/>
+                        <Label fx:id="lblTextoLeitura" styleClass="leitura-texto" text="Texto completo" wrapText="true"/>
+                    </VBox>
+                </ScrollPane>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>

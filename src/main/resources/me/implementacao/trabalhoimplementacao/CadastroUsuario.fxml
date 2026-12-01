@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="me.implementacao.trabalhoimplementacao.controller.CadastroUsuarioController"
+      stylesheets="@estilos.css" styleClass="fundo-app" prefHeight="680.0" prefWidth="900.0" spacing="18.0">
+    <padding>
+        <Insets bottom="24.0" left="28.0" right="28.0" top="24.0"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT">
+        <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+            <Label fx:id="lblTitulo" styleClass="titulo-pagina" text="Usuários"/>
+            <Label fx:id="lblSubtitulo" styleClass="subtitulo"
+                   text="Cadastre contas e controle quem pode acessar o sistema."/>
+        </VBox>
+        <!-- Visivel apenas quando a tela e aberta a partir do login (cadastro publico) -->
+        <Button fx:id="btnVoltarLogin" managed="false" onAction="#aoClicarVoltarLogin" styleClass="botao-secundario"
+                text="Voltar ao login" visible="false"/>
+    </HBox>
+
+    <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+
+        <!-- Formulario -->
+        <VBox styleClass="painel" minWidth="360.0" prefWidth="360.0" spacing="12.0">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+            </padding>
+            <Label fx:id="lblTituloForm" styleClass="secao-titulo" text="Dados do usuário"/>
+
+            <VBox spacing="4.0">
+                <Label styleClass="rotulo-campo" text="Nome"/>
+                <TextField fx:id="txtNome" promptText="Nome completo"/>
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="rotulo-campo" text="E-mail"/>
+                <TextField fx:id="txtEmail" promptText="nome@exemplo.com"/>
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="rotulo-campo" text="Senha"/>
+                <PasswordField fx:id="pfSenha"/>
+                <Label styleClass="ajuda" wrapText="true"
+                       text="Mínimo de 8 caracteres, com ao menos um caractere especial (@ # $ % - _) e sem espaços."/>
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="rotulo-campo" text="Confirmar senha"/>
+                <PasswordField fx:id="pfConfirmarSenha"/>
+            </VBox>
+
+            <!-- Escondido pelo controller quando quem usa nao e administrador -->
+            <VBox fx:id="boxPerfil" spacing="4.0">
+                <Label styleClass="rotulo-campo" text="Perfil de acesso"/>
+                <ComboBox fx:id="cbPerfil" maxWidth="Infinity" promptText="Selecione o perfil"/>
+            </VBox>
+
+            <CheckBox fx:id="chkAtivo" selected="true" text="Usuário ativo"/>
+
+            <Label fx:id="lblMensagem" styleClass="mensagem-erro" managed="false" visible="false" wrapText="true"/>
+
+            <HBox spacing="10.0">
+                <Button fx:id="btnSalvar" onAction="#aoClicarSalvar" styleClass="botao-primario" text="Salvar usuário"/>
+                <Button fx:id="btnLimpar" onAction="#aoClicarLimpar" styleClass="botao-secundario" text="Limpar"/>
+            </HBox>
+        </VBox>
+
+        <!-- Lista (escondida no cadastro publico) -->
+        <VBox fx:id="painelLista" spacing="10.0" HBox.hgrow="ALWAYS">
+            <TextField fx:id="txtFiltro" promptText="Filtrar por nome ou e-mail"/>
+            <TableView fx:id="tabelaUsuarios" VBox.vgrow="ALWAYS">
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+                <columns>
+                    <TableColumn fx:id="colNome" text="Nome"/>
+                    <TableColumn fx:id="colEmail" text="E-mail"/>
+                    <TableColumn fx:id="colPerfil" maxWidth="130.0" minWidth="100.0" text="Perfil"/>
+                    <TableColumn fx:id="colAtivo" maxWidth="100.0" minWidth="80.0" text="Situação"/>
+                </columns>
+            </TableView>
+            <HBox spacing="10.0">
+                <Button fx:id="btnAlternarAtivo" onAction="#aoClicarAlternarAtivo" styleClass="botao-secundario"
+                        text="Ativar ou desativar"/>
+            </HBox>
+        </VBox>
+    </HBox>
+</VBox>

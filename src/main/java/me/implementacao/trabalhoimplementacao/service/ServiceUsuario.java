@@ -195,7 +195,7 @@ public class ServiceUsuario {
 
 
     /** Relê o usuário do banco, não confia no objeto que veio da tela. */
-    private Usuario carregarAtivo(Usuario usuario) throws ValidacaoException {
+    Usuario carregarAtivo(Usuario usuario) throws ValidacaoException {
         if (usuario == null) {
             throw new ValidacaoException("Usuário não autenticado");
         }
@@ -211,7 +211,18 @@ public class ServiceUsuario {
         return atual;
     }
 
-    private Usuario exigirAdministrador(Usuario executor) throws ValidacaoException {
+    /** Libera ações da equipe do museu (EDITOR ou ADMINISTRADOR).*/
+    Usuario exigirEditorOuAdministrador(Usuario executor) throws ValidacaoException {
+        Usuario atual = carregarAtivo(executor);
+
+        if (!ADMINISTRADOR.equals(atual.getPerfil()) && !EDITOR.equals(atual.getPerfil())) {
+            throw new ValidacaoException("Apenas editores e administradores podem executar esta ação");
+        }
+        return atual;
+    }
+
+
+    Usuario exigirAdministrador(Usuario executor) throws ValidacaoException {
         Usuario atual = carregarAtivo(executor);
 
         if (!ADMINISTRADOR.equals(atual.getPerfil())) {

@@ -179,7 +179,7 @@ Relacionamentos: uma categoria possui várias notícias; um usuário (autor) pos
 1. `git pull` na `main` antes de começar.
 2. Criar uma branch por tarefa: `git checkout -b feature/nome-da-tarefa`.
 3. Commits frequentes; abrir Pull Request e pedir revisão de pelo menos um colega.
-4. Nunca commitar `.env`, `target/` ou arquivos de IDE pessoais.
+4. Nunca commitar `.env`, `target/` ou arquivos de IDE pessoais.             
 
 ## Estado atual e pendências
 
@@ -201,12 +201,11 @@ Já existe: esquema do banco, classes `Usuario`, `Categoria` e `Noticia`, `Conex
 
 ## Cronograma
 
-- **Apresentação em sala: 09/12.**
+- **Apresentação em sala: 09/12.**                                                                                          
 
-**Pontuação (total 8,0):** ERS, modelo do banco e protótipo (1,0) · módulo funcional e repositório (4,5) · relatório final (0,5) · apresentação (2,0).
+**Pontuação (total 8,0):** ERS, modelo do banco e protótipo (1,0) · módulo funcional e repositório (4,5) · relatório final (0,5) · apresentação (2,0).                                                          
 
-**Relatório final** deve conter: identificação do grupo, atividades de cada integrante, link do GitHub, conclusões e dificuldades.
-
+**Relatório final** deve conter: identificação do grupo, atividades de cada integrante, link do GitHub, conclusões e dificuldades.                                                                                                  
 ## Equipe
 
 | Integrante | Atividades |

@@ -1,4 +1,4 @@
-# Módulo de Notícias – Museu Treze de Maio
+# Módulo de Notícias – Museu Treze de Maio 
 
 Trabalho final da disciplina **Laboratório de Desenvolvimento de Software (2026/2) – UFN**.
 
